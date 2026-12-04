@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: rohit-moradiya-portfolio
+    runtime: static
+    buildCommand: python3 scripts/package_source.py --render
+    staticPublishPath: ./render-static
