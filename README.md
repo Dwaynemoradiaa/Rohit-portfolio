@@ -5,7 +5,7 @@ In the downloadable ZIP, open `dist/index.html` to explore the site on your comp
 ## Edit in a browser
 
 1. Open **Site information & source** in the footer, then **Open editing desk**.
-2. Choose **Profile & contact**, **Projects** or **Journal notes**. Type your changes. **Preview draft** opens a separate preview.
+2. Choose **Profile & contact**, **Projects** or **Journal notes**. Type your changes. **Preview draft** opens a separate preview
 3. Choose **Download content.js**. Replace `dist/content.js` with that file and reload to see the changes in the main site. If the site is hosted on GitHub and Render, commit the replacement in GitHub. You can also upload the file in your portfolio chat to update the hosted copy.
 
 In the hosted source repository, the same editable web files live under `web/`. The hosted worker serves that site and the music API.
