@@ -2,7 +2,7 @@
 
 In the downloadable ZIP, open `dist/index.html` to explore the site on your computer. For a local web preview, run `python -m http.server 8000 --directory dist` from the extracted folder and open `http://localhost:8000`.
 
-## Edit in a browser
+## Edit in a browse
 
 1. Open **Site information & source** in the footer, then **Open editing desk**.
 2. Choose **Profile & contact**, **Projects** or **Journal notes**. Type your changes. **Preview draft** opens a separate preview.
