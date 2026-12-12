@@ -1,6 +1,11 @@
 "use strict";
 const byId = id => document.getElementById(id);
 const iconPaths = {
+  menu:'<path d="M3 8h18M3 16h18"/>',
+  upRight:'<path d="M5 19 19 5M5 5h14v14"/>',
+  down:'<path d="M12 3v18m-7-7 7 7 7-7"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
+  pin:'<path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   moon:'<path d="M20.4 14.4A8.5 8.5 0 0 1 9.6 3.6a8.5 8.5 0 1 0 10.8 10.8Z"/>',
   audio:'<path d="M4 10v4m4-8v12m4-16v20m4-16v12m4-8v4"/>',
@@ -67,7 +72,7 @@ function updateTheme(){
   button.setAttribute("aria-label", light?"Switch to dark theme":"Switch to light theme");
   button.title = button.getAttribute("aria-label");
   window.renderIcons(button);
-  document.querySelector('meta[name="theme-color"]').content = light?"#f8f8f6":"#151515";
+  document.querySelector('meta[name="theme-color"]').content = light?"#f8f7fc":"#0a090d";
   document.dispatchEvent(new Event("palettechange"));
 }
 byId("theme").addEventListener("click", () => {
@@ -77,9 +82,28 @@ byId("theme").addEventListener("click", () => {
   updateTheme();
 });
 updateTheme();
+const menu = byId("menu");
+const navigation = byId("navigation");
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  menu.firstElementChild.dataset.icon = open ? "close" : "menu";
+  navigation.classList.toggle("is-open", open);
+  window.renderIcons(menu);
+}
+menu.onclick = () => setMenu(!navigation.classList.contains("is-open"));
+document.addEventListener("click", event => {
+  if (navigation.classList.contains("is-open") && !event.composedPath().includes(menu)) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && navigation.classList.contains("is-open")) {
+    setMenu(false);
+    menu.focus();
+  }
+});
 const glyphs = {field:"F.", career:"C.", latency:"P95", queue:"Q."};
 function visual(p){
-  const inside = p.image?'<img src="' + safeHref(p.image) + '" alt="' + escapeText(p.imageAlt) + '" loading="lazy" decoding="async">':'<span class="glyph" aria-hidden="true">' + escapeText(glyphs[p.art] || p.title[0]) + '</span>';
+  const inside = p.image?'<img src="' + safeHref(p.image) + '" alt="' + escapeText(p.imageAlt) + '" decoding="async">':'<span class="glyph" aria-hidden="true">' + escapeText(glyphs[p.art] || p.title[0]) + '</span>';
   return '<div class="project-visual visual-' + escapeText(p.art) + '">' + inside + '</div>';
 }
 function toolAnchor(p){
@@ -87,8 +111,20 @@ function toolAnchor(p){
 }
 function projectCard(p){
   const detail = "#project/" + p.id;
-  const destination = p.kind === "Lab"?toolAnchor(p):p.demo;
-  return '<article class="project-card"><a class="visual-link" tabindex="-1" aria-hidden="true" href="' + detail + '">' + visual(p) + '</a><div class="project-info"><span class="project-family">' + escapeText(p.category) + '</span><h3>' + link(p.title, detail, "") + '</h3><p>' + escapeText(p.description) + '</p><div class="links">' + link("Case study", detail, "source-link") + (destination?link(p.kind === "Lab"?"Try experiment":"Live demo", destination, "source-link"):"") + (p.source?link("GitHub", p.source, "source-link"):"") + '</div></div></article>';
+  const isLab = p.kind === "Lab";
+  const destination = isLab ? toolAnchor(p) : p.demo;
+  const launch = destination
+    ? '<a class="launch" href="' + safeHref(destination) + (isLab ? '"' : '" target="_blank" rel="noopener"') +
+      ' aria-label="' + (isLab ? "Try " : "Open live demo of ") + escapeText(p.title) +
+      '"><i data-icon="upRight"></i></a>' : "";
+  const tags = p.stack.slice(0, 3).map(item => '<span class="chip">' + escapeText(item) + '</span>').join("");
+  return '<article class="project-card">' +
+    '<a class="visual-link" tabindex="-1" aria-hidden="true" href="' + detail + '">' + visual(p) + '</a>' +
+    '<div class="project-info"><div class="project-name"><h3>' + link(p.title, detail, "") +
+    '</h3>' + launch + '</div><p>' + escapeText(p.description) + '</p><div class="chips">' + tags +
+    '</div><div class="links">' + link("Case study", detail, "source-link") +
+    (destination && !isLab ? '<a class="source-link" href="' + safeHref(destination) + '" target="_blank" rel="noopener">Live demo ↗</a>' : "") +
+    (p.source ? link("GitHub", p.source, "source-link") : "") + '</div></div></article>';
 }
 function minutes(n){
   const words = [n.intro, ...n.sections.flat()].join(" ").split(/\s+/).length;
@@ -110,6 +146,7 @@ function displayArchive(page){
     const q = query.value.trim().toLowerCase();
     const filtered = projects.filter(p => (type === "All" || p.kind === type) && [p.title, p.category, p.description, ...p.stack].join(" ").toLowerCase().includes(q));
     byId("archive-results").innerHTML = filtered.length?filtered.map(projectCard).join(""):'<p class="muted">No matching projects. Try another search or filter.</p>';
+    window.renderIcons(byId("archive-results"));
     byId("archive-total").textContent = filtered.length + " results";
     filters.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === type)));
   }
@@ -122,7 +159,7 @@ function displayArchive(page){
 }
 function displayProject(page, p){
   const next = projects[(projects.indexOf(p) + 1)%projects.length];
-  const action = p.kind === "Lab"?link("Try experiment", toolAnchor(p), "primary"):p.demo?link("Open live demo", p.demo, "primary"):"";
+  const action = p.kind === "Lab"?link("Try experiment", toolAnchor(p), "primary"):p.demo?'<a class="primary" href="' + safeHref(p.demo) + '" target="_blank" rel="noopener">Open live demo <i data-icon="upRight"></i></a>':"";
   const block = (t, body) => '<h2>' + t + '</h2><p>' + escapeText(body) + '</p>';
   page.innerHTML = back("All projects", "#archive") + '<div class="case-lead"><div>' + heading(p.category, p.title, p.description) + '<div class="actions">' + action + (p.source?link("GitHub source", p.source, action?"secondary":"primary"):"") + '</div></div>' + visual(p) + '</div><div class="case-grid"><div>' + block("Overview", p.overview) + '<h2>What you can do</h2><ul>' + p.features.map(f => '<li>' + escapeText(f) + '</li>').join("") + '</ul>' + block("The challenge", p.challenge) + block("Implementation", p.solution) + '</div><aside><h2>Technology</h2><div class="chips">' + p.stack.map(s => '<span class="chip">' + escapeText(s) + '</span>').join("") + '</div><details class="flow"><summary>How the pieces fit together</summary><div><ol>' + p.structure.map(([t, v]) => '<li><strong>' + escapeText(t) + '.</strong> ' + escapeText(v) + '</li>').join("") + '</ol></div></details>' + block("What I learned", p.learning) + block("Next experiment", p.next) + '</aside></div><div class="case-nav">' + (p.note?link("Read the build note", "#note/" + p.note):"") + link("Next project · " + next.title, "#project/" + next.id) + link("Back to the archive", "#archive") + '</div>';
 }
@@ -131,7 +168,7 @@ function displayNote(page, n){
   page.innerHTML = back("All journal notes", "#journal") + '<article class="reading"><p class="eyebrow"><b></b>' + escapeText(n.topic) + ' · ' + minutes(n) + '</p><h1 class="page-title">' + escapeText(n.title) + '</h1><p class="dek">' + escapeText(n.intro) + '</p>' + n.sections.map(([t, b]) => '<h2>' + escapeText(t) + '</h2><p>' + escapeText(b) + '</p>').join("") + '<div class="case-nav">' + link("Explore " + project.title, "#project/" + project.id) + link("All writing", "#journal") + '</div></article>';
 }
 function siteInfo(page){
-  page.innerHTML = back("Portfolio home", "#top") + '<div class="site-body">' + heading("Colophon", "About this site") + '<p>An independent engineering portfolio by Rohit Moradiya. The three dashboard images show the actual applications. The copper sculpture runs on a canvas, and the listening room plays a playlist I can update from my music desk.</p><h2>Data and type</h2><p>The contribution calendar uses the public GitHub profile, with a dated snapshot when live data is unavailable. Inter is distributed under the SIL Open Font License.</p><div class="links">' + link("Font license", "assets/Inter-LICENSE.txt") + link("GitHub profile", profile.github) + '</div><h2>Editable source</h2><p>Use the editing desk to change project copy, journal notes and contact information. Preview a draft on your device or export the updated content for GitHub. The source ZIP includes the website and Render setup.</p><div class="case-nav"><a class="primary" href="editor.html">Open editing desk</a><a class="more" href="assets/Rohit-Portfolio.zip" download>Download editable site</a>' + link("Contact Rohit", "#contact") + '</div></div>';
+  page.innerHTML = back("Portfolio home", "#top") + '<div class="site-body">' + heading("Colophon", "About this site") + '<p>I’m Rohit Moradiya. The featured project images come from the applications themselves. The listening room plays a shared film soundtrack playlist through YouTube or Spotify. The music desk lets me add audio and publish playlist changes.</p><h2>Data and type</h2><p>The contribution calendar uses the public GitHub profile, with a dated snapshot when live data is unavailable. Inter and Instrument Serif are distributed under the SIL Open Font License.</p><div class="links">' + link("Inter license", "assets/Inter-LICENSE.txt") + link("Instrument Serif license", "assets/InstrumentSerif-LICENSE.txt") + link("GitHub profile", profile.github) + '</div><h2>Editable source</h2><p>Use the editing desk to change project copy, journal notes and contact information. Preview a draft on your device or export the updated content for GitHub. The source ZIP includes the website and Render setup.</p><div class="case-nav"><a class="primary" href="editor.html">Open editing desk</a><a class="more" href="assets/Rohit-Portfolio.zip" download>Download editable site</a>' + link("Contact Rohit", "#contact") + '</div></div>';
   if (location.protocol === "file:")page.querySelector('a[download]')?.remove();
 }
 const sections = ["top", "work", "lab", "about", "listening", "contact", "latency-tool", "queue-tool"];
@@ -171,7 +208,7 @@ function showRoute(){
   } else if (location.hash){
     requestAnimationFrame(() => {
       const el = byId(hash);
-      el?.scrollIntoView({block:"start", behavior:"instant"});
+      el?.scrollIntoView({block:"start", behavior:"auto"});
     });
   }
   const navTarget = project || view === "archive"?"#work":note || view === "journal"?"#journal":"#" + view;
@@ -179,6 +216,7 @@ function showRoute(){
     if (a.hash === navTarget)a.setAttribute("aria-current", "location");else a.removeAttribute("aria-current");
   }
   document.title = title + " · Rohit Moradiya";
+  if (!home) window.renderIcons(page);
   initial = false;
 }
 window.addEventListener("hashchange", showRoute);
@@ -214,6 +252,7 @@ byId("workers").addEventListener("input", queue);
 stats();
 queue();
 const questions = [
+  ["How can a meeting assistant tell who needs the answer?", "cuepoint"],
   ["How can a checkout succeed when its SMS fails?", "causachain"],
   ["What could a race engineer know three laps before a stop?", "pitwindow"],
   ["What changes when two electricity markets share the same baseline?", "gridpulse"]

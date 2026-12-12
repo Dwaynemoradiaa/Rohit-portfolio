@@ -4,7 +4,7 @@ const fresh = () => JSON.parse(JSON.stringify({version:1, profile, projects, not
 function withDefaults(saved) {
   if (!saved) return fresh();
   saved.profile = {...fresh().profile, ...saved.profile};
-  return saved;
+  return includeNewWork(saved);
 }
 let draft = withDefaults(readDraft()), type = "profile", index = 0;
 const status = $("edit-status");

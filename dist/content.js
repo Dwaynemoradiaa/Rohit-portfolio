@@ -8,7 +8,7 @@ const profile = {
   socials: [{name: "GitHub", url: "https://github.com/Dwaynemoradiaa"}],
   credentials: [],
   location: "Vadodara, India",
-  intro: "I’m a final-year computer science student in Vadodara. I build Python tools that let you follow a checkout failure, replay a Formula 1 lap, or compare electricity demand across countries.",
+  intro: "I’m a final-year computer science student building real-time web apps, data tools and AI assistants with Python.",
   hometown: "Rajkot district, Gujarat",
   study: "Vadodara, Gujarat",
   education: "B.Tech in Computer Science & Engineering",
@@ -16,7 +16,7 @@ const profile = {
   graduation: "2027",
   story: "I grew up in Rajkot district and study computer science at Parul University in Vadodara. Python is the language I reach for first. My favourite part of a build is finding the one view that makes a complicated system understandable.",
   focus: "I’m looking for software engineering, backend, or applied machine learning internships where I can build and test features people actually use.",
-  current: "I’m working on Python backends, request tracing, and evaluating forecasts against a simple baseline. CausaChain, PitWindow, and GridPulse are where I put those ideas to work.",
+  current: "In Cuepoint, I’ve been working on what happens when two people on different networks try to make a call. I’m also exploring how live captions can help a meeting assistant tell who was asked a question.",
   languages: "Gujarati, Hindi and English",
   interests: "I run early in the morning, follow Formula 1, and I’m learning chess. PitWindow is where my interest in racing meets my interest in data.",
   campus: "I’ve helped students use Microsoft 365 as a departmental Student Ambassador and co-authored a paper with my career counselling project team.",
@@ -27,6 +27,36 @@ const profile = {
   ]
 };
 const projects = [
+  {
+    id: "cuepoint",
+    title: "Cuepoint",
+    category: "AI meeting studio",
+    kind: "Project",
+    featured: true,
+    art: "cuepoint",
+    image: "assets/cuepoint.webp",
+    imageAlt: "Cuepoint’s video meeting lobby with options to start a room or join by link",
+    description: "A video meeting room with live captions, shared notes and a private AI assistant called Kid.",
+    overview: "I built Cuepoint around a familiar problem. When I’m taking notes in a call, I miss parts of the conversation. Cuepoint brings the video call, chat, caption history and meeting notes into one room.",
+    demo: "https://cuepoint-meeting-studio.onrender.com",
+    source: "https://github.com/Dwaynemoradiaa/cuepoint-meeting-studio",
+    stack: ["WebRTC", "FastAPI", "React", "WebSockets", "Python", "Vosk", "Gemini", "Docker"],
+    features: [
+      "Start a room, invite someone by link and share a screen or chat during the call.",
+      "Share captions from your microphone using the browser or the server’s English speech recognizer.",
+      "Review speaking time, notes and action items after the call."
+    ],
+    challenge: "The person who asks a question and the person who needs help answering it are usually different people. Broadcasting the assistant’s response would send it to the whole room.",
+    solution: "Kid uses the speaker’s shared captions to route a question. In a two-person call the recipient is the other participant. In a group, a name can identify the recipient, and someone can claim an open question. With a model connected, the server streams the answer privately.",
+    structure: [
+      ["Call", "WebRTC carries audio and video. A FastAPI service manages rooms and signalling."],
+      ["Speech", "Each participant decides whether to share their own captions. An English recognizer runs on the server when a browser speech service is unavailable."],
+      ["Assistant", "The server checks who can receive an answer and can pull relevant passages from shared documents."]
+    ],
+    learning: "Camera permission, a connected call and a working speech service are three separate things. I learned to test each one from both sides of a call.",
+    next: "Measure the time between the end of a spoken question and the first line of a useful response.",
+    note: "meeting-captions"
+  },
   {
     id: "causachain",
     title: "CausaChain",
@@ -209,6 +239,18 @@ const projects = [
   }
 ];
 const notes = [
+  {
+    id: "meeting-captions",
+    project: "cuepoint",
+    topic: "Real-time systems",
+    title: "My mic was on. Why were the captions blank?",
+    intro: "The first time I tested Cuepoint on two devices, both had camera and microphone permission. One side still couldn’t hear the other. That changed the way I test calls.",
+    sections: [
+      ["Start at the other end", "Seeing my own camera preview only tells me that my browser can capture video. Now I check whether each device actually receives the other person’s tracks, then repeat the test after muting and reconnecting."],
+      ["Follow the audio twice", "A conversation can sound perfectly clear while its transcript stays empty. The call uses WebRTC, while the caption stream goes to a separate speech recognizer. In one test, the browser’s speech service reported a network error even though the call was still connected."],
+      ["Keep a second route for speech", "I added an English recognizer to the server. With the speaker’s permission it can transcribe microphone audio without relying on the browser’s speech service. I can then test question routing separately from the connection to the answer model."]
+    ]
+  },
   {
     id:"checkout-outcomes",
     project:"causachain",

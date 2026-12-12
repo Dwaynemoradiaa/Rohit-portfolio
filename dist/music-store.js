@@ -7,6 +7,16 @@ window.musicStore = (() => {
     const entries = window.portfolioPublishedTracks ?? profile.tracks;
     return entries.map((t,i) => ({...t, id:t.id || t.file.split("/").pop().replace(/\.[^.]*$/, "") || "song-"+i, artist:t.artist ?? "Portfolio instrumentals"}));
   };
+  // A previous edition saved its default tracks together with browser-only
+  // uploads. Carry those uploads forward when the published playlist changes.
+  const publishedVersion = JSON.stringify(seed().map(t => [t.id, t.title, t.artist, t.video, t.spotify, t.start, t.end]));
+  function localTracks(saved) {
+    if (saved?.version === publishedVersion) return saved.tracks;
+    const current = seed();
+    const previous = Array.isArray(saved) ? saved : saved?.tracks || [];
+    const uploads = previous.filter(t => t.file?.startsWith(filePrefix) && !current.some(song => song.id === t.id));
+    return [...current, ...uploads];
+  }
   let connection;
   function db() {
     if (!connection) connection = new Promise((resolve,reject) => {
@@ -31,7 +41,9 @@ window.musicStore = (() => {
       const req=settings.get("playlist"); let tracks, problem;
       req.onsuccess=()=>{
         try {
-          tracks=req.result ?? seed(); edit(tracks,tx.objectStore("audio")); settings.put(tracks,"playlist");
+          tracks = localTracks(req.result);
+          edit(tracks, tx.objectStore("audio"));
+          settings.put({ version: publishedVersion, tracks }, "playlist");
         } catch(e) { problem=e; tx.abort(); }
       };
       tx.oncomplete=()=>resolve({tracks,canEdit:true});
@@ -48,7 +60,7 @@ window.musicStore = (() => {
   }
   async function load() {
     if (hosted) return api("");
-    try { return {tracks:await getLocal("settings","playlist") ?? seed(),canEdit:true}; }
+    try { return {tracks:localTracks(await getLocal("settings","playlist")),canEdit:true}; }
     catch { return {tracks:seed(),canEdit:false}; }
   }
   const channel=typeof BroadcastChannel==="function" ? new BroadcastChannel("rm-music") : null;
@@ -110,6 +122,7 @@ window.musicStore = (() => {
   async function downloadPlaylist() {
     const {tracks}=await load(); const copy=[];
     for (const t of tracks) {
+      if (t.video) { copy.push(t); continue; }
       let file=t.file;
       if (file.startsWith(filePrefix)) file=await dataUrl(await getLocal("audio",t.id));
       else if (file.startsWith("/api/music/audio/")) {

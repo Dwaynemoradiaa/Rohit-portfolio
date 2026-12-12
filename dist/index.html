@@ -3,50 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141414">
-  <meta name="description" content="Rohit Moradiya’s engineering portfolio. Explore working software, read the build notes and try experiments in observability, telemetry and energy data.">
+  <meta name="theme-color" content="#0a090d">
+  <meta name="description" content="Rohit Moradiya, a computer science student in Vadodara, India. Try Cuepoint, CausaChain, PitWindow and GridPulse, and read the engineering notes behind them.">
   <title>Rohit Moradiya · Engineering portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/Inter.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/InstrumentSerif-Italic.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/orbit.webp">
   <script>try{const t=localStorage.getItem('rm.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="stylesheet" href="style.css">
-  <script src="content.js" defer></script><script src="drafts.js" defer></script><script src="playlist.js" defer></script><script src="music-store.js" defer></script><script src="art.js" defer></script><script src="app.js" defer></script><script src="player.js" defer></script>
+  <script src="content.js" defer></script><script src="drafts.js" defer></script><script src="playlist.js" defer></script><script src="music-store.js" defer></script><script src="app.js" defer></script><script src="art.js" defer></script><script src="spotify.js" defer></script><script src="player.js" defer></script>
 </head>
-<body>
+<body class="portfolio">
 <a class="skip" href="#work">Skip to projects</a>
-<header class="mast"><div class="wrap mast-inner">
-  <a class="brand" href="#top" aria-label="Rohit Moradiya home"><span class="monogram" aria-hidden="true">rm<span>.</span></span><span class="brand-name">Rohit Moradiya</span></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#journal">Journal</a><a href="#about">About</a><a href="#listening">Music</a><a href="#contact">Contact</a></nav>
-  <div class="utilities"><span class="clock"><span>Vadodara</span><time id="clock">IST</time></span>
-    <button class="tool" id="theme" title="Switch theme" aria-label="Switch to light theme"><i data-icon="sun"></i></button>
-    <button class="tool" id="audio-open" title="Sound desk" aria-label="Open sound desk" aria-haspopup="dialog"><i data-icon="audio"></i></button>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="#top" aria-label="Rohit Moradiya home"><span class="monogram" aria-hidden="true">RM<span>.</span></span></a>
+    <nav aria-label="Main" id="navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#lab">Lab</a>
+      <a href="#journal">Journal</a>
+      <a href="#listening">Music</a>
+    </nav>
+    <div class="utilities">
+      <a class="tool github" href="https://github.com/Dwaynemoradiaa" target="_blank" rel="noopener" aria-label="GitHub profile"><i data-icon="github"></i></a>
+      <button hidden class="tool" id="audio-open" title="Open playlist" aria-label="Open playlist" aria-controls="sound-panel" aria-expanded="false"><i data-icon="audio"></i></button>
+      <button class="tool" id="theme" title="Switch theme" aria-label="Switch to light theme"><i data-icon="sun"></i></button>
+      <a class="talk" href="#contact">Let’s talk <i data-icon="upRight"></i></a>
+      <button class="tool" id="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><i data-icon="menu"></i></button>
+    </div>
   </div>
-</div></header>
+</header>
 <main>
 <div id="home">
   <section class="hero wrap" id="top" aria-labelledby="hero-title">
-    <div class="hero-copy"><p class="eyebrow"><b></b> Engineering portfolio</p><h1 id="hero-title">Rohit<br><em>Moradiya<span>.</span></em></h1>
+    <div class="hero-copy">
+      <p class="availability"><span aria-hidden="true"></span>Available for internships</p>
+      <h1 id="hero-title">Rohit<br><em>Moradiya.</em></h1>
       <p class="intro" data-profile="intro"></p>
-      <p class="hero-signature"><span class="small-signal" aria-hidden="true"></span><span data-profile="university">Parul University</span><span aria-hidden="true">/</span> Class of <span data-profile="graduation">2027</span></p>
-      <div class="actions"><a class="primary" href="#work">Explore my work</a><a class="quiet" href="assets/Rohit-Moradiya-Resume.pdf" download><i data-icon="download"></i> Résumé</a></div>
+      <div class="actions">
+        <a class="primary" href="#work">View projects <i data-icon="down"></i></a>
+        <a class="secondary" href="assets/Rohit-Moradiya-Resume.pdf" download><i data-icon="download"></i> Résumé</a>
+      </div>
     </div>
-    <figure class="sculpture"><canvas id="field" aria-label="Interactive copper wire sculpture. Use the rotate and pause buttons to change the view."></canvas>
-      <figcaption><span id="art-caption">Signal study</span><div><button class="art-btn" id="rotate" aria-label="Rotate artwork" title="Rotate artwork"><i data-icon="rotate"></i></button><button class="art-btn" id="motion" aria-label="Pause animations" title="Pause animations"><i data-icon="pause"></i></button></div></figcaption>
-    </figure>
+    <div class="stage">
+      <div class="orbital" aria-hidden="true">
+        <div class="orbit-art"><img src="assets/orbit.webp" width="1402" height="1122" fetchpriority="high" alt="" draggable="false"></div>
+        <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i>
+      </div>
+      <div class="mini-player" role="group" aria-label="Music player">
+        <button class="song-toggle" id="open-queue" aria-controls="sound-panel" aria-expanded="false" title="Show playlist">
+          <span class="mini-disc" aria-hidden="true"></span>
+          <span class="song-label"><strong id="track-title">City of Stars</strong><span id="track-artist">Ryan Gosling &amp; Emma Stone</span></span>
+        </button>
+        <div class="mini-controls">
+          <button id="prev" aria-label="Previous track"><i data-icon="previous"></i></button>
+          <button id="play" aria-label="Play music"><i data-icon="play"></i></button>
+          <button id="next" aria-label="Next track"><i data-icon="next"></i></button>
+        </div>
+      </div>
+    </div>
   </section>
-  <section class="work block wrap" id="work"><div class="section-heading"><div><p class="eyebrow"><b></b> Project index</p><h2>Selected work<span>.</span></h2></div><a class="more" href="#archive">Browse all projects <i data-icon="grid"></i></a></div><div class="project-grid" id="projects"></div></section>
-  <section class="activity-band"><div class="wrap activity-layout"><div><p class="eyebrow"><b></b> Development</p><h2>GitHub activity<span>.</span></h2><p id="activity-summary" class="muted"></p><a class="more" href="https://github.com/Dwaynemoradiaa">GitHub profile <i data-icon="github"></i></a></div>
+  <section class="work block wrap" id="work">
+    <div class="section-heading">
+      <h2>Selected <em>work</em></h2>
+      <a class="more" href="#archive">All projects <i data-icon="upRight"></i></a>
+    </div>
+    <div class="project-grid" id="projects"></div>
+  </section>
+  <section class="activity-band"><div class="wrap activity-layout"><div><p class="eyebrow"><b></b> Development</p><h2>GitHub <em>activity</em></h2><p id="activity-summary" class="muted"></p><a class="more" href="https://github.com/Dwaynemoradiaa">GitHub profile <i data-icon="github"></i></a></div>
     <div class="calendar-pane"><div class="heat-scroll"><div id="heat-months" aria-hidden="true"></div><div id="heatmap" role="group" aria-label="Contribution days, use arrow keys to explore"></div></div><div class="calendar-foot"><output id="day-readout"></output><span class="scale" aria-label="Contribution intensity from less to more">Less <b></b><b></b><b></b><b></b><b></b> More</span></div><small id="activity-source"></small></div>
   </div></section>
-  <section class="wrap block" id="lab"><div class="section-heading"><div><p class="eyebrow"><b></b> Interactive experiments</p><h2>The lab<span>.</span></h2></div></div>
+  <section class="wrap block" id="lab"><div class="section-heading"><div><p class="eyebrow"><b></b> Interactive experiments</p><h2>The <em>lab</em></h2></div></div>
     <div class="lab-grid"><article class="lab-card" id="latency-tool"><div class="lab-top"><i data-icon="pulse"></i><span class="micro">Statistics</span></div><h3>Latency Lens</h3><p>Paste request times to see how a slow response changes the distribution.</p>
       <label for="samples">Response times in ms</label><input id="samples" autocomplete="off" value="18, 21, 24, 26, 31, 36, 89, 180"><div class="bars" id="sample-bars" aria-hidden="true"></div><output id="stats" aria-live="polite"></output></article>
     <article class="lab-card" id="queue-tool"><div class="lab-top"><i data-icon="layers"></i><span class="micro">Capacity planning</span></div><h3>Queue Sketch</h3><p>Clear 120 jobs with identical workers. Each job takes two seconds.</p><label for="workers">Parallel workers <strong id="worker-count">4</strong></label><input type="range" id="workers" min="1" max="12" value="4"><div id="worker-viz" class="workers" aria-hidden="true"></div><output id="queue"></output></article></div>
   </section>
-  <section class="journal-band"><div class="wrap block"><div class="section-heading"><div><p class="eyebrow"><b></b> Writing</p><h2>Field journal<span>.</span></h2></div><a class="more" href="#journal">All notes <i data-icon="book"></i></a></div><div id="home-notes"></div></div></section>
-  <section class="wrap block" id="about"><div class="section-heading"><div><p class="eyebrow"><b></b> Profile</p><h2>Behind the work<span>.</span></h2></div><a class="more" href="assets/Rohit-Moradiya-Resume.pdf" download>Download résumé <i data-icon="download"></i></a></div>
+  <section class="journal-band"><div class="wrap block"><div class="section-heading"><div><p class="eyebrow"><b></b> Writing</p><h2>Field <em>journal</em></h2></div><a class="more" href="#journal">All notes <i data-icon="book"></i></a></div><div id="home-notes"></div></div></section>
+  <section class="wrap block" id="about"><div class="section-heading"><div><p class="eyebrow"><b></b> Profile</p><h2>About <em>me</em></h2></div><a class="more" href="assets/Rohit-Moradiya-Resume.pdf" download>Download résumé <i data-icon="download"></i></a></div>
     <div class="about-grid personal-grid">
-      <div class="about-intro"><h3>Hi, I’m Rohit.<br><em>I go by RM.</em></h3>
+      <div class="about-intro"><div class="clock"><i data-icon="pin"></i><span data-profile="location"></span><time id="clock">IST</time></div>
         <p data-profile="story"></p>
         <div class="journey" aria-label="Home and studies"><div><span>Home</span><strong data-profile="hometown"></strong></div><div><span>Studying in</span><strong data-profile="study"></strong></div></div>
         <h4>What I’m working on</h4><p id="current-work"></p>
@@ -55,7 +92,7 @@
       </div>
       <div class="profile-sections">
         <details open><summary>Education &amp; campus life</summary><div><strong data-profile="education"></strong><p><span data-profile="university"></span> · Expected <span data-profile="graduation"></span></p><strong>On campus</strong><p data-profile="campus"></p></div></details>
-        <details><summary>Skills &amp; tools</summary><div><strong>Backend &amp; data</strong><p>Python, FastAPI, SQL, SQLite, REST APIs and scikit-learn.</p><strong>Interfaces &amp; delivery</strong><p>JavaScript, React, Git, Docker Compose, pytest, OpenTelemetry and Jaeger.</p></div></details>
+        <details><summary>Skills &amp; tools</summary><div><strong>Backend &amp; data</strong><p>Python, FastAPI, SQL, SQLite, REST APIs and scikit-learn.</p><strong>Interfaces &amp; delivery</strong><p>JavaScript, React, WebRTC, WebSockets, Git, Docker Compose, pytest, OpenTelemetry and Jaeger.</p></div></details>
         <details><summary>Learning &amp; credentials</summary><div><strong>Applied machine learning</strong><p>Regression, classification, held-out evaluation and baseline comparisons.</p><strong>Cloud &amp; systems coursework</strong><p>Hands-on work with AWS, distributed computing and databases.</p><div id="credentials"></div></div></details>
         <details open><summary>What I’m looking for</summary><div><p data-profile="focus"></p><strong>Languages I speak</strong><p data-profile="languages"></p></div></details>
       </div>
@@ -63,23 +100,45 @@
   </section>
   <section class="listening-band" id="listening"><div class="wrap listening-grid">
     <div class="listening-art" aria-hidden="true"><div class="vinyl-disc"></div><div class="sleeve"><span>RM</span><div class="sleeve-print"></div><small>Side A &nbsp; / &nbsp; Stereo</small></div></div>
-    <div class="listening-copy"><p class="eyebrow"><b></b> My playlist</p><h2>The listening<br><em>room<span>.</span></em></h2><p>Pick a track to play while you look around.</p><div class="shelf-track"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><small id="shelf-label">On the turntable</small><strong id="shelf-title">Loading playlist…</strong></div></div>
-      <div class="actions"><button class="primary" id="room-open" aria-haspopup="dialog">Open player <span aria-hidden="true">↗</span></button><a class="quiet" href="music.html">Manage songs</a></div></div>
+    <div class="listening-copy"><p class="eyebrow"><b></b> My playlist</p><h2>The listening<br><em>room<span>.</span></em></h2><p>A few film scores and songs I come back to while coding.</p><div class="shelf-track"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><small id="shelf-label">On the turntable</small><strong id="shelf-title">Loading playlist…</strong></div></div>
+      <div class="actions"><button class="primary" id="room-open" aria-controls="sound-panel" aria-expanded="false">Open playlist <i data-icon="audio"></i></button></div></div>
   </div></section>
-  <section class="contact-band" id="contact"><div class="wrap contact-grid"><div><p class="eyebrow"><b></b> Contact</p><h2>Let’s talk<br><em>engineering.</em></h2><p>I’m open to internships in software engineering, backend development, and applied ML. Have a role or a project in mind?</p><div class="actions"><a class="primary" id="contact-email" href="mailto:rohitmoradiya15@gmail.com">Email me</a><button id="call-open" class="secondary">Arrange a call</button></div><div class="socials" id="socials"></div></div>
+  <section class="contact-band" id="contact"><div class="wrap contact-grid"><div><p class="eyebrow"><b></b> Contact</p><h2>Let’s <em>talk.</em></h2><p>I’m open to internships in software engineering, backend development, and applied ML. Have a role or a project in mind?</p><div class="actions"><a class="primary" id="contact-email" href="mailto:rohitmoradiya15@gmail.com">Email me</a><button id="call-open" class="secondary">Arrange a call</button></div><div class="socials" id="socials"></div></div>
     <aside class="question-card"><div class="question-head"><i data-icon="quote"></i><span class="micro">Questions behind the work</span></div><p id="question-text"></p><a class="more" id="question-link"></a><div id="question-dots" class="dots" aria-label="Choose a project question"></div></aside>
   </div></section>
 </div>
 <div id="subpage" class="wrap subpage" hidden tabindex="-1"></div>
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="monogram small-mark" aria-hidden="true">rm<span>.</span></span> Rohit Moradiya</a><div><a href="music.html">Music desk</a><a href="editor.html">Edit portfolio</a><a href="#site">Site information &amp; source</a><a href="#top">Back to top</a></div></div><div class="ribbon" aria-hidden="true"></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="monogram small-mark" aria-hidden="true">RM<span>.</span></span> Rohit Moradiya</a><div><button type="button" id="motion">Pause motion</button><a href="music.html">Music desk</a><a href="editor.html">Edit portfolio</a><a href="#site">Site information &amp; source</a><a href="#top">Back to top</a></div></div></footer>
 
-<dialog id="sound-dialog" aria-labelledby="sound-title"><div class="dialog-heading"><p class="eyebrow"><b></b> Listening room</p><button class="tool closer" aria-label="Close player"><i data-icon="close"></i></button></div>
-<h2 id="sound-title">On the turntable<span>.</span></h2><div class="playing-card"><div class="record" aria-hidden="true"><i></i></div><div><p class="track-title" id="track-title">Loading playlist…</p><p class="track-artist" id="track-artist"></p></div></div>
-<div class="seek-row"><label for="seek" class="screen-reader">Track position</label><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" disabled><span id="total">–:––</span></div>
-<div class="transport"><button class="tool" id="prev" aria-label="Previous track"><i data-icon="previous"></i></button><button id="play" class="primary" disabled>Play</button><button class="tool" id="next" aria-label="Next track"><i data-icon="next"></i></button></div>
-<div class="volume-row"><button class="tool" id="mute" aria-label="Mute audio"><i data-icon="volume"></i></button><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="35"></div><output id="audio-state" aria-live="polite">Paused</output>
-<div class="queue-head"><h3>Playlist</h3><a class="more" href="music.html">Manage songs</a></div><ol id="playlist-queue" class="track-list"></ol><audio id="audio" preload="none"></audio></dialog>
+<aside id="sound-panel" aria-label="Listening room" hidden>
+  <div class="dialog-heading">
+    <button type="button" id="expand-queue" aria-controls="queue-details" aria-expanded="true"><i data-icon="audio"></i><span id="panel-title">Playlist</span><i data-icon="chevron"></i></button>
+    <button class="tool" id="dismiss" aria-label="Close player"><i data-icon="close"></i></button>
+  </div>
+  <div id="video-slot" hidden><div id="stream-player"></div></div>
+  <div id="spotify-slot" hidden></div>
+  <div id="queue-details">
+    <div class="now"><strong id="active-title"></strong><small id="active-artist"></small></div>
+    <div class="seek-row">
+      <label for="seek" class="screen-reader">Track position</label><span id="elapsed">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" disabled><span id="total">–:––</span>
+    </div>
+    <div class="transport">
+      <button class="tool" id="back-song" aria-label="Previous track"><i data-icon="previous"></i></button>
+      <button id="toggle-song" class="primary">Play</button>
+      <button class="tool" id="forward-song" aria-label="Next track"><i data-icon="next"></i></button>
+    </div>
+    <div class="volume-row"><button class="tool" id="mute" aria-label="Mute audio"><i data-icon="volume"></i></button>
+      <label class="screen-reader" for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="28">
+      <a class="stream-link" id="spotify-link" target="_blank" rel="noopener noreferrer" hidden>Spotify ↗</a>
+      <a class="stream-link" id="watch" target="_blank" rel="noopener noreferrer" hidden>YouTube ↗</a>
+    </div>
+    <output id="audio-state" aria-live="polite"></output>
+    <ol id="playlist-queue" class="track-list"></ol>
+  </div>
+</aside>
+<audio id="audio" preload="metadata"></audio>
 <dialog id="call-dialog" aria-labelledby="call-title"><div class="dialog-heading"><p class="eyebrow"><b></b> Get in touch</p><button class="tool closer" aria-label="Close call request"><i data-icon="close"></i></button></div><h2 id="call-title">Propose a call<span>.</span></h2><p class="muted">Pick a time in your timezone. You’ll get an email draft to send to Rohit for confirmation.</p>
 <form id="call-form"><label for="purpose">What would you like to discuss?</label><select id="purpose"><option>Internship opportunity</option><option>Project collaboration</option><option>Questions about a project</option></select><label for="when">Preferred date &amp; time <small id="timezone"></small></label><input type="datetime-local" required id="when"><label for="duration">Duration</label><select id="duration"><option value="15">15 minutes</option><option value="30">30 minutes</option></select><button class="primary" type="submit">Prepare request</button></form><div id="call-result" hidden aria-live="polite"></div></dialog>
 <noscript><div class="wrap">Enable JavaScript for the project archive, audio and interactive demos. <a href="https://github.com/Dwaynemoradiaa">View Rohit’s projects on GitHub</a>.</div></noscript>
