@@ -31,7 +31,6 @@ window.renderIcons = (root = document) => {
     if (p)el.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
   }
 };
-const escapeText = value => String(value).replace(/[&<>"']/g, v => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"})[v]);
 const safeHref = value => /^(https?:\/\/|mailto:|#|assets\/)/i.test(value || "") ? escapeText(value) : "#";
 const link = (label, url, cls = "more") => '<a class="' + cls + '" href="' + safeHref(url) + '">' + escapeText(label) + '</a>';
 const safeStore = {
@@ -57,6 +56,10 @@ byId("current-work").textContent = profile.current;
 for (const el of document.querySelectorAll("[data-profile]")) {
   const value = profile[el.dataset.profile];
   if (typeof value === "string") el.textContent = value;
+}
+for (const [id, html] of Object.entries(profileSections(profile))) {
+  const container = byId(id);
+  if (container) container.innerHTML = html;
 }
 const clockFormat = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kolkata", hour:"2-digit", minute:"2-digit", hourCycle:"h23"});
 function clock(){
@@ -171,7 +174,7 @@ function siteInfo(page){
   page.innerHTML = back("Portfolio home", "#top") + '<div class="site-body">' + heading("Colophon", "About this site") + '<p>I’m Rohit Moradiya. The featured project images come from the applications themselves. The listening room plays a shared film soundtrack playlist through YouTube or Spotify. The music desk lets me add audio and publish playlist changes.</p><h2>Data and type</h2><p>The contribution calendar uses the public GitHub profile, with a dated snapshot when live data is unavailable. Inter and Instrument Serif are distributed under the SIL Open Font License.</p><div class="links">' + link("Inter license", "assets/Inter-LICENSE.txt") + link("Instrument Serif license", "assets/InstrumentSerif-LICENSE.txt") + link("GitHub profile", profile.github) + '</div><h2>Editable source</h2><p>Use the editing desk to change project copy, journal notes and contact information. Preview a draft on your device or export the updated content for GitHub. The source ZIP includes the website and Render setup.</p><div class="case-nav"><a class="primary" href="editor.html">Open editing desk</a><a class="more" href="assets/Rohit-Portfolio.zip" download>Download editable site</a>' + link("Contact Rohit", "#contact") + '</div></div>';
   if (location.protocol === "file:")page.querySelector('a[download]')?.remove();
 }
-const sections = ["top", "work", "lab", "about", "listening", "contact", "latency-tool", "queue-tool"];
+const sections = ["top", "work", "experience", "skills", "lab", "about", "listening", "contact", "latency-tool", "queue-tool"];
 let initial = true;
 function showRoute(){
   const hash = location.hash.slice(1) || "top", parts = hash.split("/"), view = parts[0], page = byId("subpage");

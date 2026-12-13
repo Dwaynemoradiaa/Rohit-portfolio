@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a090d">
-  <meta name="description" content="Rohit Moradiya, a computer science student in Vadodara, India. Try Cuepoint, CausaChain, PitWindow and GridPulse, and read the engineering notes behind them.">
+  <meta name="description" content="Rohit Moradiya’s engineering portfolio. Explore his full stack internship at Deskly, technical skills, and projects including Cuepoint, CausaChain, PitWindow and GridPulse.">
   <title>Rohit Moradiya · Engineering portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/Inter.woff2" crossorigin>
@@ -12,6 +12,7 @@
   <link rel="preload" as="image" href="assets/orbit.webp">
   <script>try{const t=localStorage.getItem('rm.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="stylesheet" href="style.css">
+  <script src="profile-sections.js" defer></script>
   <script src="content.js" defer></script><script src="drafts.js" defer></script><script src="playlist.js" defer></script><script src="music-store.js" defer></script><script src="app.js" defer></script><script src="art.js" defer></script><script src="spotify.js" defer></script><script src="player.js" defer></script>
 </head>
 <body class="portfolio">
@@ -20,7 +21,9 @@
   <div class="wrap mast-inner">
     <a class="brand" href="#top" aria-label="Rohit Moradiya home"><span class="monogram" aria-hidden="true">RM<span>.</span></span></a>
     <nav aria-label="Main" id="navigation">
-      <a href="#work">Work</a>
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
       <a href="#about">About</a>
       <a href="#lab">Lab</a>
       <a href="#journal">Journal</a>
@@ -72,6 +75,18 @@
     </div>
     <div class="project-grid" id="projects"></div>
   </section>
+  <section class="experience-band" id="experience" aria-labelledby="experience-title">
+    <div class="wrap block">
+      <div class="section-heading"><h2 id="experience-title">Work <em>experience</em></h2></div>
+      <div id="experience-list"><!-- experience-list --></div>
+      <noscript><a class="more" href="assets/Rohit-Moradiya-Resume.pdf">Read my experience in my résumé</a></noscript>
+    </div>
+  </section>
+  <section class="wrap block" id="skills" aria-labelledby="skills-title">
+    <div class="section-heading"><h2 id="skills-title">Technical <em>skills</em></h2></div>
+    <div class="skill-groups" id="skill-groups"><!-- skill-groups --></div>
+    <noscript><a class="more" href="assets/Rohit-Moradiya-Resume.pdf">Read my skills in my résumé</a></noscript>
+  </section>
   <section class="activity-band"><div class="wrap activity-layout"><div><p class="eyebrow"><b></b> Development</p><h2>GitHub <em>activity</em></h2><p id="activity-summary" class="muted"></p><a class="more" href="https://github.com/Dwaynemoradiaa">GitHub profile <i data-icon="github"></i></a></div>
     <div class="calendar-pane"><div class="heat-scroll"><div id="heat-months" aria-hidden="true"></div><div id="heatmap" role="group" aria-label="Contribution days, use arrow keys to explore"></div></div><div class="calendar-foot"><output id="day-readout"></output><span class="scale" aria-label="Contribution intensity from less to more">Less <b></b><b></b><b></b><b></b><b></b> More</span></div><small id="activity-source"></small></div>
   </div></section>
@@ -92,7 +107,6 @@
       </div>
       <div class="profile-sections">
         <details open><summary>Education &amp; campus life</summary><div><strong data-profile="education"></strong><p><span data-profile="university"></span> · Expected <span data-profile="graduation"></span></p><strong>On campus</strong><p data-profile="campus"></p></div></details>
-        <details><summary>Skills &amp; tools</summary><div><strong>Backend &amp; data</strong><p>Python, FastAPI, SQL, SQLite, REST APIs and scikit-learn.</p><strong>Interfaces &amp; delivery</strong><p>JavaScript, React, WebRTC, WebSockets, Git, Docker Compose, pytest, OpenTelemetry and Jaeger.</p></div></details>
         <details><summary>Learning &amp; credentials</summary><div><strong>Applied machine learning</strong><p>Regression, classification, held-out evaluation and baseline comparisons.</p><strong>Cloud &amp; systems coursework</strong><p>Hands-on work with AWS, distributed computing and databases.</p><div id="credentials"></div></div></details>
         <details open><summary>What I’m looking for</summary><div><p data-profile="focus"></p><strong>Languages I speak</strong><p data-profile="languages"></p></div></details>
       </div>

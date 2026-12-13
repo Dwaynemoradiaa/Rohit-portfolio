@@ -5,7 +5,7 @@ In the downloadable ZIP, open `dist/index.html` to explore the site on your comp
 ## Edit in a browser
 
 1. Open **Site information & source** in the footer, then **Open editing desk**.
-2. Choose **Profile & contact**, **Projects** or **Journal notes**. Type your changes. **Preview draft** opens a separate preview.
+2. Choose **Profile & contact**, **Work experience**, **Technical skills**, **Projects** or **Journal notes**. Type your changes. **Preview draft** opens a separate preview.
 3. Choose **Download content.js**. Replace `dist/content.js` with that file and reload to see the changes in the main site. If the site is hosted on GitHub and Render, commit the replacement in GitHub.
 
 The editing desk saves drafts in the current browser. **Download draft backup** and **Import draft backup** let you move a draft between devices. A public visitor's draft stays in their browser. Published changes come from the account that controls the site or its repository. When opening local files directly, browser storage policies vary. Use the local web preview if the editing desk reports that storage is unavailable.
@@ -29,7 +29,7 @@ To add more recordings, open **Music desk** in the footer. Choose an audio file 
 
 | File | Content |
 | --- | --- |
-| `dist/content.js` | Projects, journal articles, profile links, credentials and fallback contribution data |
+| `dist/content.js` | Work experience, technical skills, projects, journal articles, profile links, credentials and fallback contribution data |
 | `dist/index.html` | Personal profile, education and listening room layout |
 | `dist/assets/Rohit-Moradiya-Resume.pdf` | Downloadable public résumé |
 | `dist/style.css` | Colors, typography, responsive layouts and themes |

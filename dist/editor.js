@@ -20,7 +20,7 @@ function save(){
   }
 }
 const fields = $("fields");
-const list = () => draft[type];
+const list = () => type === "experience" || type === "skills" ? draft.profile[type] : draft[type];
 function addField(label, value, set, {multiline = false, rows = 3, help = ""} = {}){
   const name = "field-" + fields.children.length, wrap = document.createElement("div"), l = document.createElement("label");
   l.htmlFor = name;
@@ -84,10 +84,24 @@ function render(){
   list().forEach((entry, i) => chooser.add(new Option(entry.title || "Untitled entry", String(i), false, i === index)));
   const entry = list()[index];
   if (!entry)return;
-  addField("Title", entry.title, v => {
+  const titleLabel = {experience:"Role title", skills:"Skill category"}[type] || "Title";
+  addField(titleLabel, entry.title, v => {
     entry.title = v;
     chooser.options[index].text = v || "Untitled entry";
   });
+  if (type === "experience" || type === "skills") {
+    const isRole = type === "experience";
+    if (isRole) {
+      addField("Organization", entry.organization, value => entry.organization = value);
+      addField("Location", entry.location, value => entry.location = value);
+      addField("Dates, duration or role details", entry.detail, value => entry.detail = value);
+    }
+    const key = isRole ? "highlights" : "items";
+    addField(isRole ? "Responsibilities" : "Skills", entry[key].join("\n"), value => {
+      entry[key] = value.split("\n").map(line => line.trim()).filter(Boolean);
+    }, {multiline:true, rows:isRole ? 4 : 8, help:isRole ? "One responsibility per line." : "One skill per line."});
+    return;
+  }
   if (type === "projects"){
     for (const [key, label, area] of [
       ["category", "Category", false],
@@ -148,10 +162,12 @@ $("edit-record").onchange = e => {
   index = Number(e.target.value);
   render();
 };
-$("new-entry").onclick = () => {
-  const id = (type === "projects"?"project-":"note-") + Date.now().toString(36);
-  const entry = type === "projects"?{
-    id,
+const newEntries = {
+  experience: () => ({title:"New role", organization:"", location:"", detail:"", highlights:[]}),
+  skills: () => ({title:"New skill category", items:[]}),
+  notes: () => ({id:"note-" + Date.now().toString(36), title:"New note", topic:"Engineering", intro:"", project:draft.projects[0].id, sections:[["", ""]]}),
+  projects: () => ({
+    id:"project-" + Date.now().toString(36),
     title:"New project",
     kind:"Project",
     category:"Engineering",
@@ -165,9 +181,16 @@ $("new-entry").onclick = () => {
     solution:"",
     learning:"",
     next:""
-  }:{id, title:"New note", topic:"Engineering", intro:"", project:draft.projects[0].id, sections:[["", ""]]};
-  list().push(entry);
-  index = list().length-1;
+  })
+};
+$("new-entry").onclick = () => {
+  const entry = newEntries[type]();
+  if (type === "experience") {
+    list().unshift(entry);
+    index = 0;
+  } else {
+    index = list().push(entry) - 1;
+  }
   save();
   render();
   fields.querySelector("input")?.focus();
@@ -199,6 +222,10 @@ function validBackup(d){
   const urls = list => Array.isArray(list) && list.every(s => typeof s?.name === "string" && typeof s?.url === "string");
   const ids = list => new Set(list.map(v => v.id)).size === list.length && list.every(v => typeof v.id === "string" && /^[a-z0-9-]+$/.test(v.id));
   return d?.version === 1 && typeof d.profile?.github === "string" && typeof d.profile?.email === "string" && urls(d.profile.socials) && urls(d.profile.credentials)
+    && (d.profile.experience === undefined || (Array.isArray(d.profile.experience) && d.profile.experience.every(role =>
+      role && [role.title, role.organization, role.location, role.detail].every(text => typeof text === "string") && strings(role.highlights))))
+    && (d.profile.skills === undefined || (Array.isArray(d.profile.skills) && d.profile.skills.every(group =>
+      typeof group?.title === "string" && strings(group.items))))
     && Array.isArray(d.profile.tracks) && d.profile.tracks.every(t => typeof t?.title === "string" && typeof t.file === "string")
     && Array.isArray(d.projects) && d.projects.length > 0 && ids(d.projects) && d.projects.every(p => typeof p.title === "string" && strings(p.stack) && strings(p.features) && pairs(p.structure))
     && Array.isArray(d.notes) && ids(d.notes) && d.notes.every(n => typeof n.title === "string" && pairs(n.sections) && d.projects.some(p => p.id === n.project));

@@ -1,6 +1,8 @@
-"""Create the portable copy served by the portfolio's download link."""
+"""Package the portable source and prepare the public Render site."""
+import json
 from pathlib import Path
-from shutil import copytree
+from shutil import copytree, which
+from subprocess import PIPE, run
 import sys
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -8,6 +10,22 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / ("web" if (ROOT / "web").is_dir() else "dist")
 TARGET = PUBLIC / "assets" / "Rohit-Portfolio.zip"
+
+
+def prerender_profile(index):
+    # The portable site also renders these sections when opened directly from disk.
+    node = which("node")
+    if not node:
+        return
+    scripts = [(index.parent / name).read_text(encoding="utf-8")
+               for name in ("content.js", "profile-sections.js")]
+    scripts.append("process.stdout.write(JSON.stringify(profileSections(profile)));")
+    output = run([node, "-"], input="\n".join(scripts), text=True, encoding="utf-8",
+                 stdout=PIPE, check=True).stdout
+    page = index.read_text(encoding="utf-8")
+    for key, html in json.loads(output).items():
+        page = page.replace(f"<!-- {key} -->", html)
+    index.write_text(page, encoding="utf-8")
 
 
 def build():
@@ -38,3 +56,4 @@ if __name__ == "__main__":
     build()
     if "--render" in sys.argv:
         copytree(PUBLIC, ROOT / "render-static", dirs_exist_ok=True)
+        prerender_profile(ROOT / "render-static" / "index.html")

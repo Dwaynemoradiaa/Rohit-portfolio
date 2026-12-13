@@ -19,7 +19,54 @@ const profile = {
   current: "In Cuepoint, I’ve been working on what happens when two people on different networks try to make a call. I’m also exploring how live captions can help a meeting assistant tell who was asked a question.",
   languages: "Gujarati, Hindi and English",
   interests: "I run early in the morning, follow Formula 1, and I’m learning chess. PitWindow is where my interest in racing meets my interest in data.",
-  campus: "I’ve helped students use Microsoft 365 as a departmental Student Ambassador and co-authored a paper with my career counselling project team.",
+  campus: "I co-authored a paper with my career counselling project team.",
+  experience: [
+    {
+      title: "Full Stack Developer Intern",
+      organization: "Deskly Technologies Private Limited",
+      location: "Gurugram, Haryana",
+      detail: "On-site · 3 months",
+      highlights: [
+        "I work on the front end and back end of Deskly, a digital wellbeing app for Windows.",
+        "I help test the app and write documentation with guidance from an engineering mentor."
+      ]
+    },
+    {
+      title: "Microsoft 365 Student Ambassador",
+      organization: "Parul University",
+      location: "Vadodara, Gujarat",
+      detail: "Campus leadership",
+      highlights: [
+        "I helped students use Microsoft 365 productivity tools during departmental technology activities."
+      ]
+    }
+  ],
+  skills: [
+    {
+      title: "Programming",
+      items: ["Python", "Java", "JavaScript", "SQL", "Object-oriented programming", "Data structures and algorithms"]
+    },
+    {
+      title: "Web development",
+      items: ["FastAPI", "Node.js", "Express.js", "React.js", "REST APIs", "WebRTC", "JWT authentication", "WebSockets", "Server-sent events"]
+    },
+    {
+      title: "Databases",
+      items: ["PostgreSQL", "MySQL", "SQLite (relational)", "MongoDB", "Redis (NoSQL)", "Qdrant (vector database)"]
+    },
+    {
+      title: "Tools and DevOps",
+      items: ["Git", "GitHub Actions (CI)", "pytest", "Docker", "Docker Compose", "OpenTelemetry", "Jaeger", "Render"]
+    },
+    {
+      title: "Machine learning",
+      items: ["scikit-learn", "Logistic regression", "Ridge regression", "Time-series forecasting", "Anomaly detection", "Speaker diarization (Deepgram)"]
+    },
+    {
+      title: "Generative AI",
+      items: ["Large language models (LLMs)", "Retrieval-augmented generation (RAG)", "Vector search", "LangGraph", "Gemini", "Ollama"]
+    }
+  ],
   tracks: [
     {title: "Night Index", file: "assets/night-index.mp3"},
     {title: "Amber Room", file: "assets/amber-room.mp3"},
