@@ -1,4 +1,4 @@
-# Rohit Moradiya · Engineering portfoli
+# Rohit Moradiya · Engineering portfolio
 
 In the downloadable ZIP, open `dist/index.html` to explore the site on your computer. For a local web preview, run `python -m http.server 8000 --directory dist` from the extracted folder and open `http://localhost:8000`.
 
